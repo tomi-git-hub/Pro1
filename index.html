@@ -1,4 +1,5 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -422,6 +423,130 @@
   }
   .timeline-item .tl-date i { font-size: 0.7rem; }
 
+  /* ABOUT */
+  #about-me { background: var(--surface); }
+
+  .about-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-avatar-side { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+
+  .avatar-ring {
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent3));
+    padding: 4px;
+    box-shadow: 0 0 50px rgba(124,58,237,0.35);
+  }
+  .avatar-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+  }
+
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; width: 100%;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .stat-box:hover { border-color: var(--accent2); }
+  .stat-box .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--accent2), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-box .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+  .about-text h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem; margin-bottom: 1rem;
+  }
+  .about-text p {
+    color: var(--muted); line-height: 1.9;
+    font-size: 0.95rem; margin-bottom: 1rem;
+  }
+
+  .about-info-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0.8rem; margin-top: 1.5rem;
+  }
+  .about-info-item { display: flex; flex-direction: column; gap: 0.15rem; }
+  .about-info-item span:first-child {
+    font-size: 0.72rem; color: var(--accent3);
+    text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;
+  }
+  .about-info-item span:last-child { font-size: 0.9rem; color: var(--text); }
+
+  /* SERVICES */
+  #services { background: var(--bg); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.8rem;
+  }
+
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  .service-card:hover { transform: translateY(-6px); border-color: var(--accent); }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    width: 58px; height: 58px;
+    background: rgba(124,58,237,0.12);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.3rem;
+    transition: background 0.3s;
+  }
+  .service-card:hover .service-icon { background: rgba(124,58,237,0.25); }
+
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem; margin-bottom: 0.6rem;
+  }
+  .service-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; margin-bottom: 1.2rem; }
+
+  .service-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .service-list li {
+    font-size: 0.82rem; color: var(--muted);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .service-list li::before { content: '▹'; color: var(--accent2); font-size: 0.8rem; }
+
   /* RESPONSIVE */
   @media (max-width: 768px) {
     nav { padding: 1rem 4%; }
@@ -430,6 +555,7 @@
     section { padding: 4rem 4%; }
     .contact-wrapper { grid-template-columns: 1fr; gap: 2.5rem; }
     .journey-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-wrapper { grid-template-columns: 1fr; gap: 2.5rem; }
   }
   @media (max-width: 480px) {
     .nav-links { display: none; }
@@ -442,8 +568,10 @@
 <nav>
   <div class="logo">MBB.</div>
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
+    <li><a href="#about">Home</a></li>
+    <li><a href="#about-me">About</a></li>
     <li><a href="#skills">Skills</a></li>
+    <li><a href="#services">Services</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#journey">Journey</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -460,6 +588,129 @@
       <a href="#projects" class="btn-primary">View My Work</a>
       <a href="#contact" class="btn-outline">Get In Touch</a>
     </div>
+  </div>
+</section>
+
+<!-- ABOUT ME -->
+<section id="about-me">
+  <div class="reveal">
+    <span class="section-label">Who I Am</span>
+    <h2 class="section-title">About Me</h2>
+  </div>
+  <div class="about-wrapper">
+    <div class="about-avatar-side reveal">
+      <div class="avatar-ring">
+        <div class="avatar-inner">👨‍💻</div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-box">
+          <div class="stat-num">6+</div>
+          <div class="stat-label">Technologies</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Years Learning</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Dedication</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <h3>Turning Ideas Into <span style="background:linear-gradient(135deg,var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Digital Reality</span></h3>
+      <p>I'm Muhammad Bilal Brohi, a Front-End Web Developer based in Pakistan with a strong passion for building clean, responsive, and modern web experiences. I completed my web development training at Master G Multimedia and Saylani SMIT, where I honed my skills across a wide range of technologies.</p>
+      <p>I love crafting pixel-perfect interfaces that not only look great but also deliver a smooth user experience. Every project I take on is an opportunity to learn, grow, and push my skills further.</p>
+      <div class="about-info-grid">
+        <div class="about-info-item">
+          <span>Name</span>
+          <span>Muhammad Bilal Brohi</span>
+        </div>
+        <div class="about-info-item">
+          <span>Role</span>
+          <span>Front-End Developer</span>
+        </div>
+        <div class="about-info-item">
+          <span>Location</span>
+          <span>Pakistan</span>
+        </div>
+        <div class="about-info-item">
+          <span>Email</span>
+          <span>bilalbrohi462@gmail.com</span>
+        </div>
+        <div class="about-info-item">
+          <span>Training</span>
+          <span>Master G Multimedia & SMIT</span>
+        </div>
+        <div class="about-info-item">
+          <span>Availability</span>
+          <span>Open for Freelance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <span class="section-label">What I Offer</span>
+    <h2 class="section-title">My Services</h2>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <div class="service-icon">🎨</div>
+      <h3>Web Design</h3>
+      <p>Creating stunning, modern, and user-friendly designs that make a strong first impression and keep visitors engaged.</p>
+      <ul class="service-list">
+        <li>Responsive UI Design</li>
+        <li>Landing Page Design</li>
+        <li>Portfolio & Business Sites</li>
+        <li>Mobile-First Layouts</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">💻</div>
+      <h3>Web Development</h3>
+      <p>Building fast, clean, and fully functional websites using modern front-end technologies and best coding practices.</p>
+      <ul class="service-list">
+        <li>HTML, CSS & JavaScript</li>
+        <li>Bootstrap Framework</li>
+        <li>Interactive Web Apps</li>
+        <li>Cross-Browser Compatible</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">🌐</div>
+      <h3>WordPress Sites</h3>
+      <p>Developing powerful, easy-to-manage WordPress websites with custom themes, plugins, and full CMS integration.</p>
+      <ul class="service-list">
+        <li>Custom WordPress Themes</li>
+        <li>Plugin Configuration</li>
+        <li>Blog & Business Sites</li>
+        <li>PHP Backend Integration</li>
+      </ul>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon">⚡</div>
+      <h3>Performance & SEO</h3>
+      <p>Optimizing websites for speed, performance, and search engine visibility to help your business rank and grow online.</p>
+      <ul class="service-list">
+        <li>Page Speed Optimization</li>
+        <li>SEO-Friendly Structure</li>
+        <li>Clean & Maintainable Code</li>
+        <li>Accessibility Standards</li>
+      </ul>
+    </div>
+
   </div>
 </section>
 
